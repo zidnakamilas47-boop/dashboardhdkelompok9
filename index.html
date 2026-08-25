@@ -1,0 +1,2612 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta
+  name="description"
+  content="Dashboard Penjadwalan Hemodialisis"
+/>
+
+<title>Dashboard Hemodialisis</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link
+  href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+  rel="stylesheet"
+>
+
+<style>
+
+/* =====================================================
+   GLOBAL
+===================================================== */
+
+:root {
+  --tosca: #258f83;
+  --tosca-dark: #176f66;
+  --tosca-light: #e5f6f2;
+  --tosca-soft: #f1fbf9;
+
+  --white: rgba(255,255,255,.78);
+
+  --text: #203a3a;
+  --muted: #78908d;
+
+  --line: #e2eeeb;
+
+  --success: #238466;
+  --warning: #a56b18;
+  --danger: #b84d52;
+
+  --shadow:
+    0 18px 45px rgba(32,112,103,.10);
+
+  --radius: 20px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+
+  font-family:
+    "DM Sans",
+    Arial,
+    sans-serif;
+
+  color: var(--text);
+
+  background:
+
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(110,205,190,.22),
+      transparent 30%
+    ),
+
+    radial-gradient(
+      circle at 90% 20%,
+      rgba(160,229,220,.25),
+      transparent 30%
+    ),
+
+    linear-gradient(
+      135deg,
+      #f7fffd,
+      #eef9f7,
+      #ffffff
+    );
+
+  min-height: 100vh;
+}
+
+
+/* =====================================================
+   TOPBAR
+===================================================== */
+
+.topbar {
+  position: relative;
+
+  margin: 18px auto 0;
+
+  width:
+    min(
+      1180px,
+      calc(100% - 32px)
+    );
+
+  padding: 28px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  gap: 25px;
+
+  border-radius: 25px;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(37,143,131,.96),
+      rgba(72,174,160,.88)
+    );
+
+  box-shadow:
+    0 20px 45px
+    rgba(37,143,131,.20);
+
+  overflow: hidden;
+}
+
+.topbar::before {
+  content: "";
+
+  position: absolute;
+
+  width: 280px;
+  height: 280px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(255,255,255,.09);
+
+  right: -80px;
+  top: -150px;
+}
+
+.topbar::after {
+  content: "";
+
+  position: absolute;
+
+  width: 180px;
+  height: 180px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(255,255,255,.07);
+
+  left: 45%;
+  bottom: -130px;
+}
+
+.topbar > div {
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  margin: 0 0 7px;
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  letter-spacing: .15em;
+
+  opacity: .82;
+}
+
+.topbar h1 {
+  margin: 0;
+
+  font-family:
+    "Plus Jakarta Sans",
+    sans-serif;
+
+  font-size:
+    clamp(1.5rem,3vw,2.2rem);
+
+  line-height: 1.25;
+}
+
+.subtitle {
+  margin: 9px 0 0;
+
+  font-size: 11px;
+
+  opacity: .85;
+}
+
+.date-box {
+  min-width: 175px;
+
+  padding: 15px 17px;
+
+  border:
+    1px solid
+    rgba(255,255,255,.25);
+
+  border-radius: 15px;
+
+  background:
+    rgba(255,255,255,.14);
+
+  backdrop-filter:
+    blur(15px);
+
+  -webkit-backdrop-filter:
+    blur(15px);
+}
+
+.date-box span,
+.date-box strong {
+  display: block;
+}
+
+.date-box span {
+  font-size: 9px;
+
+  opacity: .75;
+
+  margin-bottom: 5px;
+}
+
+.date-box strong {
+  font-size: 11px;
+}
+
+
+/* =====================================================
+   CONTAINER
+===================================================== */
+
+.container {
+  width:
+    min(
+      1180px,
+      calc(100% - 32px)
+    );
+
+  margin:
+    24px auto 50px;
+}
+
+
+/* =====================================================
+   NOTICE
+===================================================== */
+
+.notice {
+  padding: 14px 17px;
+
+  margin-bottom: 18px;
+
+  border-radius: 15px;
+
+  background:
+    rgba(255,255,255,.65);
+
+  border:
+    1px solid
+    rgba(62,155,144,.15);
+
+  box-shadow:
+    0 8px 25px
+    rgba(30,100,95,.05);
+
+  color: #55716e;
+
+  font-size: 10px;
+
+  line-height: 1.6;
+
+  backdrop-filter:
+    blur(15px);
+}
+
+.notice strong {
+  color:
+    var(--tosca-dark);
+}
+
+
+/* =====================================================
+   SUMMARY
+===================================================== */
+
+.summary-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(6,1fr);
+
+  gap: 12px;
+
+  margin-bottom: 18px;
+}
+
+.stat-card {
+  position: relative;
+
+  padding: 17px;
+
+  border-radius:
+    var(--radius);
+
+  background:
+    var(--white);
+
+  border:
+    1px solid
+    rgba(255,255,255,.9);
+
+  box-shadow:
+    var(--shadow);
+
+  backdrop-filter:
+    blur(20px);
+
+  overflow: hidden;
+
+  transition:
+    .25s ease;
+}
+
+.stat-card:hover {
+  transform:
+    translateY(-4px);
+
+  box-shadow:
+    0 20px 40px
+    rgba(32,112,103,.14);
+}
+
+.stat-card::after {
+  content: "";
+
+  position: absolute;
+
+  width: 7px;
+  height: 38px;
+
+  left: 0;
+  top: 20px;
+
+  border-radius:
+    0 5px 5px 0;
+
+  background:
+    var(--tosca);
+}
+
+.stat-card span {
+  display: block;
+
+  color:
+    var(--muted);
+
+  font-size: 9px;
+
+  margin-bottom: 7px;
+}
+
+.stat-card strong {
+  font-family:
+    "Plus Jakarta Sans",
+    sans-serif;
+
+  font-size: 25px;
+
+  color:
+    var(--tosca-dark);
+}
+
+
+/* =====================================================
+   SECTION CARD
+===================================================== */
+
+.section-card {
+  position: relative;
+
+  padding: 22px;
+
+  margin-bottom: 18px;
+
+  border-radius:
+    var(--radius);
+
+  background:
+    var(--white);
+
+  border:
+    1px solid
+    rgba(255,255,255,.92);
+
+  box-shadow:
+    var(--shadow);
+
+  backdrop-filter:
+    blur(22px);
+
+  -webkit-backdrop-filter:
+    blur(22px);
+
+  overflow: hidden;
+}
+
+.section-card::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  width: 100%;
+  height: 3px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #238c80,
+      #67c8bb,
+      transparent
+    );
+}
+
+.section-heading {
+  display: flex;
+
+  justify-content:
+    space-between;
+
+  align-items:
+    center;
+
+  gap: 15px;
+
+  margin-bottom: 17px;
+}
+
+.section-heading h2 {
+  margin: 0;
+
+  font-family:
+    "Plus Jakarta Sans",
+    sans-serif;
+
+  font-size: 18px;
+}
+
+.section-heading .eyebrow {
+  color:
+    var(--tosca);
+
+  opacity: 1;
+}
+
+.muted {
+  color:
+    var(--muted);
+
+  font-size: 9px;
+}
+
+
+/* =====================================================
+   BUTTON
+===================================================== */
+
+.btn {
+  border: none;
+
+  padding:
+    10px 15px;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  font-family:
+    "DM Sans",
+    sans-serif;
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  transition:
+    .2s ease;
+}
+
+.btn.secondary {
+  color: white;
+
+  background:
+    linear-gradient(
+      135deg,
+      #258f83,
+      #49ad9f
+    );
+
+  box-shadow:
+    0 7px 18px
+    rgba(37,143,131,.18);
+}
+
+.btn.secondary:hover {
+  transform:
+    translateY(-2px);
+}
+
+
+/* =====================================================
+   WARNING
+===================================================== */
+
+.warning-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3,1fr);
+
+  gap: 11px;
+}
+
+.warning-card {
+  padding: 14px;
+
+  border-radius: 13px;
+
+  border: 1px solid;
+
+  font-size: 9px;
+
+  line-height: 1.5;
+}
+
+.warning-card strong {
+  display: block;
+
+  margin-bottom: 4px;
+
+  font-size: 10px;
+}
+
+.warning-card.danger {
+  color:
+    var(--danger);
+
+  background:
+    #fff0f0;
+
+  border-color:
+    #f2c4c6;
+}
+
+.warning-card.warning {
+  color:
+    var(--warning);
+
+  background:
+    #fff6e4;
+
+  border-color:
+    #f1d39f;
+}
+
+.warning-card.success {
+  color:
+    var(--success);
+
+  background:
+    #eaf8f3;
+
+  border-color:
+    #b5ddcf;
+}
+
+
+/* =====================================================
+   FILTER
+===================================================== */
+
+.filters {
+  display: grid;
+
+  grid-template-columns:
+    1fr 1fr 1fr 1.3fr;
+
+  gap: 11px;
+
+  padding: 15px;
+
+  margin-bottom: 17px;
+
+  border-radius: 15px;
+
+  background:
+    rgba(238,249,247,.7);
+
+  border:
+    1px solid
+    rgba(52,147,137,.12);
+}
+
+label {
+  display: flex;
+
+  flex-direction:
+    column;
+
+  gap: 6px;
+
+  color:
+    #56736f;
+
+  font-size: 9px;
+
+  font-weight: 800;
+}
+
+select,
+input {
+  width: 100%;
+
+  height: 38px;
+
+  padding:
+    0 11px;
+
+  border:
+    1px solid
+    #d9e8e5;
+
+  border-radius: 9px;
+
+  outline: none;
+
+  background:
+    rgba(255,255,255,.9);
+
+  color:
+    #405a56;
+
+  font-family:
+    "DM Sans",
+    sans-serif;
+
+  font-size: 10px;
+
+  transition:
+    .2s ease;
+}
+
+select:focus,
+input:focus {
+  border-color:
+    #48aa9e;
+
+  box-shadow:
+    0 0 0 3px
+    rgba(72,170,158,.12);
+}
+
+input::placeholder {
+  color:
+    #a0b1ae;
+}
+
+
+/* =====================================================
+   TABLE
+===================================================== */
+
+.table-wrap {
+  overflow-x:
+    auto;
+
+  border:
+    1px solid
+    #e1ecea;
+
+  border-radius:
+    14px;
+}
+
+table {
+  width: 100%;
+
+  min-width: 850px;
+
+  border-collapse:
+    collapse;
+
+  background:
+    rgba(255,255,255,.65);
+}
+
+th {
+  padding:
+    13px 11px;
+
+  text-align:
+    left;
+
+  color:
+    #55736e;
+
+  background:
+    #edf8f5;
+
+  border-bottom:
+    1px solid
+    #dceae7;
+
+  font-size: 8px;
+
+  text-transform:
+    uppercase;
+
+  letter-spacing:
+    .04em;
+}
+
+td {
+  padding:
+    12px 11px;
+
+  border-bottom:
+    1px solid
+    #edf2f1;
+
+  color:
+    #526762;
+
+  font-size: 9px;
+}
+
+tbody tr {
+  transition:
+    .2s ease;
+}
+
+tbody tr:hover {
+  background:
+    rgba(227,247,243,.65);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+
+/* =====================================================
+   BADGES
+===================================================== */
+
+.badge {
+  display: inline-flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  min-width: 76px;
+
+  padding:
+    5px 8px;
+
+  border-radius:
+    30px;
+
+  font-size: 8px;
+
+  font-weight: 800;
+}
+
+.badge-terjadwal,
+.badge-menunggu {
+  color:
+    #267e73;
+
+  background:
+    #e3f6f2;
+}
+
+.badge-berlangsung {
+  color:
+    #70609e;
+
+  background:
+    #eee8f8;
+}
+
+.badge-selesai {
+  color:
+    #247d62;
+
+  background:
+    #e3f6ed;
+}
+
+.badge-terlambat {
+  color:
+    #a26718;
+
+  background:
+    #fff1d9;
+}
+
+.badge-batal {
+  color:
+    #ae5054;
+
+  background:
+    #fde9e9;
+}
+
+
+/* =====================================================
+   TWO COLUMN
+===================================================== */
+
+.two-column {
+  display: grid;
+
+  grid-template-columns:
+    1.1fr .9fr;
+
+  gap: 18px;
+}
+
+
+/* =====================================================
+   MACHINE
+===================================================== */
+
+.machine-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3,1fr);
+
+  gap: 10px;
+}
+
+.machine-card {
+  padding: 14px;
+
+  border-radius: 13px;
+
+  background:
+    rgba(242,250,248,.75);
+
+  border:
+    1px solid
+    #dcebe8;
+
+  transition:
+    .2s ease;
+}
+
+.machine-card:hover {
+  transform:
+    translateY(-2px);
+}
+
+.machine-card strong {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color:
+    var(--tosca-dark);
+
+  font-size: 11px;
+}
+
+.machine-card div {
+  font-size: 9px;
+
+  font-weight: 700;
+
+  margin-bottom: 4px;
+}
+
+.machine-card small {
+  color:
+    var(--muted);
+
+  font-size: 8px;
+}
+
+.machine-card.available {
+  border-color:
+    #b9ded4;
+
+  background:
+    #effaf7;
+}
+
+.machine-card.maintenance {
+  border-color:
+    #efc2c2;
+
+  background:
+    #fff1f1;
+}
+
+
+/* =====================================================
+   PROGRESS
+===================================================== */
+
+.indicator-row {
+  margin-bottom:
+    20px;
+}
+
+.indicator-row > div:first-child {
+  display: flex;
+
+  justify-content:
+    space-between;
+
+  margin-bottom: 7px;
+
+  font-size: 9px;
+}
+
+.progress {
+  height: 9px;
+
+  border-radius:
+    30px;
+
+  background:
+    #e4eeec;
+
+  overflow:
+    hidden;
+}
+
+.progress-bar {
+  height: 100%;
+
+  width: 0;
+
+  border-radius:
+    30px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #258f83,
+      #64c7b9
+    );
+
+  transition:
+    width .3s ease;
+}
+
+
+/* =====================================================
+   NOTE
+===================================================== */
+
+.mini-note {
+  padding:
+    12px 14px;
+
+  border-left:
+    4px solid
+    var(--tosca);
+
+  border-radius:
+    9px;
+
+  background:
+    #eaf8f5;
+
+  color:
+    #55736f;
+
+  font-size: 9px;
+
+  line-height:
+    1.6;
+}
+
+
+/* =====================================================
+   TASK
+===================================================== */
+
+.task-list {
+  margin: 0;
+
+  padding-left: 20px;
+
+  color:
+    #607672;
+
+  font-size: 10px;
+
+  line-height: 2;
+}
+
+
+/* =====================================================
+   EMPTY
+===================================================== */
+
+.empty-row {
+  text-align:
+    center;
+
+  padding:
+    30px !important;
+
+  color:
+    #91a3a0 !important;
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer {
+  text-align:
+    center;
+
+  padding:
+    20px 16px 35px;
+
+  color:
+    #819491;
+
+  font-size: 9px;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:1000px) {
+
+  .summary-grid {
+    grid-template-columns:
+      repeat(3,1fr);
+  }
+
+  .filters {
+    grid-template-columns:
+      repeat(2,1fr);
+  }
+
+  .warning-grid {
+    grid-template-columns:
+      1fr;
+  }
+
+  .two-column {
+    grid-template-columns:
+      1fr;
+  }
+
+}
+
+@media(max-width:650px) {
+
+  .topbar {
+    flex-direction:
+      column;
+
+    align-items:
+      flex-start;
+  }
+
+  .date-box {
+    width: 100%;
+  }
+
+  .summary-grid {
+    grid-template-columns:
+      repeat(2,1fr);
+  }
+
+  .filters {
+    grid-template-columns:
+      1fr;
+  }
+
+  .machine-grid {
+    grid-template-columns:
+      repeat(2,1fr);
+  }
+
+  .section-heading {
+    align-items:
+      flex-start;
+
+    flex-direction:
+      column;
+  }
+
+}
+
+@media(max-width:420px) {
+
+  .summary-grid {
+    grid-template-columns:
+      1fr 1fr;
+
+    gap: 8px;
+  }
+
+  .stat-card {
+    padding: 14px;
+  }
+
+  .stat-card strong {
+    font-size: 21px;
+  }
+
+  .machine-grid {
+    grid-template-columns:
+      1fr;
+  }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header class="topbar">
+
+  <div>
+
+    <p class="eyebrow">
+      PRAKTIKUM PERTEMUAN 7
+    </p>
+
+    <h1>
+      Dashboard Penjadwalan Hemodialisis
+    </h1>
+
+    <p class="subtitle">
+      Sistem monitoring jadwal pasien • Data 100% sintetis
+    </p>
+
+  </div>
+
+
+  <div class="date-box">
+
+    <span>
+      Hari / Tanggal
+    </span>
+
+    <strong id="currentDate">
+      -
+    </strong>
+
+  </div>
+
+</header>
+
+
+<main class="container">
+
+
+<!-- =====================================================
+     NOTICE
+===================================================== -->
+
+<section class="notice">
+
+  <strong>
+    Catatan Etika Data:
+  </strong>
+
+  Dashboard ini menggunakan data sintetis.
+  Jangan menggunakan nama, NIK, nomor rekam medis,
+  alamat, nomor telepon, atau data pasien nyata.
+
+</section>
+
+
+<!-- =====================================================
+     SUMMARY
+===================================================== -->
+
+<section
+  class="summary-grid"
+  aria-label="Ringkasan layanan"
+>
+
+  <article class="stat-card">
+    <span>Total Terjadwal</span>
+    <strong id="countTotal">0</strong>
+  </article>
+
+  <article class="stat-card">
+    <span>Selesai</span>
+    <strong id="countSelesai">0</strong>
+  </article>
+
+  <article class="stat-card">
+    <span>Berlangsung</span>
+    <strong id="countBerlangsung">0</strong>
+  </article>
+
+  <article class="stat-card">
+    <span>Menunggu</span>
+    <strong id="countMenunggu">0</strong>
+  </article>
+
+  <article class="stat-card">
+    <span>Terlambat</span>
+    <strong id="countTerlambat">0</strong>
+  </article>
+
+  <article class="stat-card">
+    <span>Batal</span>
+    <strong id="countBatal">0</strong>
+  </article>
+
+</section>
+
+
+<!-- =====================================================
+     WARNING
+===================================================== -->
+
+<section class="section-card">
+
+  <div class="section-heading">
+
+    <div>
+
+      <p class="eyebrow">
+        PERINGATAN OTOMATIS
+      </p>
+
+      <h2>
+        Kontrol Risiko Penjadwalan
+      </h2>
+
+    </div>
+
+    <button
+      id="resetBtn"
+      class="btn secondary"
+      type="button"
+    >
+      Reset Filter
+    </button>
+
+  </div>
+
+  <div
+    id="warningArea"
+    class="warning-grid"
+  ></div>
+
+</section>
+
+
+<!-- =====================================================
+     FILTER + TABLE
+===================================================== -->
+
+<section class="section-card">
+
+  <div class="section-heading">
+
+    <div>
+
+      <p class="eyebrow">
+        FILTER
+      </p>
+
+      <h2>
+        Jadwal Hemodialisis
+      </h2>
+
+    </div>
+
+    <p class="muted">
+
+      <span id="visibleCount">
+        0
+      </span>
+
+      data ditampilkan
+
+    </p>
+
+  </div>
+
+
+  <div class="filters">
+
+    <label>
+
+      Sesi
+
+      <select id="filterSession">
+
+        <option value="Semua">
+          Semua Sesi
+        </option>
+
+        <option value="Pagi">
+          Pagi
+        </option>
+
+        <option value="Siang">
+          Siang
+        </option>
+
+      </select>
+
+    </label>
+
+
+    <label>
+
+      Status
+
+      <select id="filterStatus">
+
+        <option value="Semua">
+          Semua Status
+        </option>
+
+        <option value="Terjadwal">
+          Terjadwal
+        </option>
+
+        <option value="Menunggu">
+          Menunggu
+        </option>
+
+        <option value="Berlangsung">
+          Berlangsung
+        </option>
+
+        <option value="Selesai">
+          Selesai
+        </option>
+
+        <option value="Terlambat">
+          Terlambat
+        </option>
+
+        <option value="Batal">
+          Batal
+        </option>
+
+      </select>
+
+    </label>
+
+
+    <label>
+
+      Mesin
+
+      <select id="filterMachine">
+
+        <option value="Semua">
+          Semua Mesin
+        </option>
+
+      </select>
+
+    </label>
+
+
+    <label>
+
+      Cari Kode Pasien
+
+      <input
+        id="searchPatient"
+        type="search"
+        placeholder="Contoh: P027"
+      >
+
+    </label>
+
+  </div>
+
+
+  <div class="table-wrap">
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>No.</th>
+          <th>Kode Pasien</th>
+          <th>Sesi</th>
+          <th>Mesin</th>
+          <th>Mulai</th>
+          <th>Estimasi Selesai</th>
+          <th>Status</th>
+          <th>Catatan</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody id="scheduleBody"></tbody>
+
+    </table>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     MESIN + INDIKATOR
+===================================================== -->
+
+<section class="two-column">
+
+
+  <article class="section-card">
+
+    <div class="section-heading">
+
+      <div>
+
+        <p class="eyebrow">
+          KAPASITAS
+        </p>
+
+        <h2>
+          Status Mesin HD
+        </h2>
+
+      </div>
+
+    </div>
+
+    <div
+      id="machineGrid"
+      class="machine-grid"
+    ></div>
+
+  </article>
+
+
+  <article class="section-card">
+
+    <div class="section-heading">
+
+      <div>
+
+        <p class="eyebrow">
+          INDIKATOR
+        </p>
+
+        <h2>
+          Pemanfaatan Sesi
+        </h2>
+
+      </div>
+
+    </div>
+
+
+    <div class="session-indicator">
+
+
+      <div class="indicator-row">
+
+        <div>
+
+          <strong>
+            Sesi Pagi
+          </strong>
+
+          <span id="pagiText">
+            0 pasien
+          </span>
+
+        </div>
+
+
+        <div class="progress">
+
+          <div
+            id="pagiBar"
+            class="progress-bar"
+          ></div>
+
+        </div>
+
+      </div>
+
+
+      <div class="indicator-row">
+
+        <div>
+
+          <strong>
+            Sesi Siang
+          </strong>
+
+          <span id="siangText">
+            0 pasien
+          </span>
+
+        </div>
+
+
+        <div class="progress">
+
+          <div
+            id="siangBar"
+            class="progress-bar"
+          ></div>
+
+        </div>
+
+      </div>
+
+
+    </div>
+
+
+    <div class="mini-note">
+
+      <strong>
+        Fitur tambahan:
+      </strong>
+
+      Sistem akan memberikan peringatan apabila
+      terdapat jadwal mesin yang bentrok, mesin sedang
+      maintenance, pasien terlambat, atau kapasitas
+      sesi hampir/penuh.
+
+    </div>
+
+  </article>
+
+</section>
+
+
+<!-- =====================================================
+     TUGAS
+===================================================== -->
+
+<section class="section-card">
+
+  <div class="section-heading">
+
+    <div>
+
+      <p class="eyebrow">
+        TUGAS PENGEMBANGAN
+      </p>
+
+      <h2>
+        Yang Harus Dimodifikasi Kelompok
+      </h2>
+
+    </div>
+
+  </div>
+
+
+  <ol class="task-list">
+
+    <li>
+      Ubah tampilan agar memiliki identitas/desain kelompok sendiri.
+    </li>
+
+    <li>
+      Gunakan data sintetis minimal 12–20 pasien dan 4–8 mesin HD.
+    </li>
+
+    <li>
+      Pastikan sesi pagi dan sesi siang terlihat jelas.
+    </li>
+
+    <li>
+      Tambahkan minimal satu fitur atau peringatan baru.
+    </li>
+
+    <li>
+      Unggah seluruh folder ke GitHub dan deploy ke Netlify.
+    </li>
+
+    <li>
+      Pastikan link Netlify dapat dibuka dari browser/HP.
+    </li>
+
+  </ol>
+
+</section>
+
+
+</main>
+
+
+<footer>
+
+  Prototype Praktikum Transformasi Manajemen
+  Informasi Kesehatan Ginjal • Data Sintetis
+
+</footer>
+
+
+<script>
+
+/* =====================================================
+   DATA MESIN HD
+===================================================== */
+
+const machines = [
+
+  {
+    id: "HD-01",
+    status: "Aktif",
+    catatan: "Siap digunakan"
+  },
+
+  {
+    id: "HD-02",
+    status: "Aktif",
+    catatan: "Siap digunakan"
+  },
+
+  {
+    id: "HD-03",
+    status: "Maintenance",
+    catatan: "Kalibrasi sampai 13.00"
+  },
+
+  {
+    id: "HD-04",
+    status: "Aktif",
+    catatan: "Siap digunakan"
+  },
+
+  {
+    id: "HD-05",
+    status: "Aktif",
+    catatan: "Siap digunakan"
+  },
+
+  {
+    id: "HD-06",
+    status: "Aktif",
+    catatan: "Siap digunakan"
+  }
+
+];
+
+
+/* =====================================================
+   DATA PASIEN SINTETIS
+   P020 - P040
+===================================================== */
+
+const schedules = [
+
+  {
+    patient: "P020",
+    session: "Siang",
+    machine: "HD-04",
+    start: "12:00",
+    end: "16:00",
+    status: "Berlangsung",
+    note: "Monitoring kondisi pasien"
+  },
+
+  {
+    patient: "P021",
+    session: "Pagi",
+    machine: "HD-02",
+    start: "07:00",
+    end: "11:00",
+    status: "Selesai",
+    note: "HD selesai sesuai jadwal"
+  },
+
+  {
+    patient: "P022",
+    session: "Siang",
+    machine: "HD-06",
+    start: "12:00",
+    end: "16:00",
+    status: "Menunggu",
+    note: "Menunggu pemeriksaan pra-HD"
+  },
+
+  {
+    patient: "P023",
+    session: "Pagi",
+    machine: "HD-05",
+    start: "07:00",
+    end: "11:00",
+    status: "Terjadwal",
+    note: "Pasien sudah terkonfirmasi"
+  },
+
+  {
+    patient: "P024",
+    session: "Siang",
+    machine: "HD-01",
+    start: "12:00",
+    end: "16:00",
+    status: "Terlambat",
+    note: "Pasien belum tiba di unit"
+  },
+
+  {
+    patient: "P025",
+    session: "Pagi",
+    machine: "HD-04",
+    start: "07:00",
+    end: "11:00",
+    status: "Berlangsung",
+    note: "Terapi sedang berjalan"
+  },
+
+  {
+    patient: "P026",
+    session: "Siang",
+    machine: "HD-02",
+    start: "12:00",
+    end: "16:00",
+    status: "Selesai",
+    note: "Tidak terdapat kendala"
+  },
+
+  {
+    patient: "P027",
+    session: "Pagi",
+    machine: "HD-06",
+    start: "07:00",
+    end: "11:00",
+    status: "Menunggu",
+    note: "Menunggu kesiapan mesin"
+  },
+
+  {
+    patient: "P028",
+    session: "Siang",
+    machine: "HD-05",
+    start: "12:00",
+    end: "16:00",
+    status: "Terjadwal",
+    note: "Jadwal telah dikonfirmasi"
+  },
+
+  {
+    patient: "P029",
+    session: "Pagi",
+    machine: "HD-01",
+    start: "07:00",
+    end: "11:00",
+    status: "Terlambat",
+    note: "Kedatangan pasien terlambat"
+  },
+
+  {
+    patient: "P030",
+    session: "Siang",
+    machine: "HD-03",
+    start: "13:00",
+    end: "17:00",
+    status: "Terjadwal",
+    note: "Menyesuaikan jadwal maintenance"
+  },
+
+  {
+    patient: "P031",
+    session: "Pagi",
+    machine: "HD-03",
+    start: "07:00",
+    end: "11:00",
+    status: "Batal",
+    note: "Mesin sedang maintenance"
+  },
+
+  {
+    patient: "P032",
+    session: "Siang",
+    machine: "HD-04",
+    start: "12:00",
+    end: "16:00",
+    status: "Berlangsung",
+    note: "Monitoring tekanan darah"
+  },
+
+  {
+    patient: "P033",
+    session: "Pagi",
+    machine: "HD-02",
+    start: "07:00",
+    end: "11:00",
+    status: "Terjadwal",
+    note: "Menunggu waktu pelayanan"
+  },
+
+  {
+    patient: "P034",
+    session: "Siang",
+    machine: "HD-06",
+    start: "12:00",
+    end: "16:00",
+    status: "Menunggu",
+    note: "Menunggu asesmen perawat"
+  },
+
+  {
+    patient: "P035",
+    session: "Pagi",
+    machine: "HD-05",
+    start: "07:00",
+    end: "11:00",
+    status: "Selesai",
+    note: "Terapi selesai dengan baik"
+  },
+
+  {
+    patient: "P036",
+    session: "Siang",
+    machine: "HD-01",
+    start: "12:00",
+    end: "16:00",
+    status: "Terlambat",
+    note: "Konfirmasi kedatangan terlambat"
+  },
+
+  {
+    patient: "P037",
+    session: "Pagi",
+    machine: "HD-04",
+    start: "07:00",
+    end: "11:00",
+    status: "Terjadwal",
+    note: "Persiapan pelayanan selesai"
+  },
+
+  {
+    patient: "P038",
+    session: "Siang",
+    machine: "HD-05",
+    start: "12:00",
+    end: "16:00",
+    status: "Batal",
+    note: "Pembatalan telah dikonfirmasi"
+  },
+
+  {
+    patient: "P039",
+    session: "Pagi",
+    machine: "HD-06",
+    start: "07:00",
+    end: "11:00",
+    status: "Berlangsung",
+    note: "Terapi sedang berlangsung"
+  },
+
+  {
+    patient: "P040",
+    session: "Siang",
+    machine: "HD-02",
+    start: "12:00",
+    end: "16:00",
+    status: "Selesai",
+    note: "HD selesai dan tercatat"
+  }
+
+];
+
+
+const SESSION_CAPACITY = 12;
+
+
+/* =====================================================
+   DOM
+===================================================== */
+
+const scheduleBody =
+  document.getElementById("scheduleBody");
+
+const filterSession =
+  document.getElementById("filterSession");
+
+const filterStatus =
+  document.getElementById("filterStatus");
+
+const filterMachine =
+  document.getElementById("filterMachine");
+
+const searchPatient =
+  document.getElementById("searchPatient");
+
+const warningArea =
+  document.getElementById("warningArea");
+
+const machineGrid =
+  document.getElementById("machineGrid");
+
+const resetBtn =
+  document.getElementById("resetBtn");
+
+
+/* =====================================================
+   TANGGAL
+===================================================== */
+
+document.getElementById(
+  "currentDate"
+).textContent =
+
+  new Intl.DateTimeFormat(
+    "id-ID",
+    {
+      weekday: "long",
+      day: "2-digit",
+      month: "long",
+      year: "numeric"
+    }
+  ).format(new Date());
+
+
+/* =====================================================
+   DROPDOWN MESIN
+===================================================== */
+
+machines.forEach(machine => {
+
+  const option =
+    document.createElement("option");
+
+  option.value =
+    machine.id;
+
+  option.textContent =
+    machine.id;
+
+  filterMachine.appendChild(option);
+
+});
+
+
+/* =====================================================
+   BADGE
+===================================================== */
+
+function badgeClass(status) {
+
+  return "badge-" +
+
+    status
+      .toLowerCase()
+      .replaceAll(" ","-");
+
+}
+
+
+/* =====================================================
+   RENDER TABEL
+===================================================== */
+
+function renderSchedule() {
+
+  const sessionValue =
+    filterSession.value;
+
+  const statusValue =
+    filterStatus.value;
+
+  const machineValue =
+    filterMachine.value;
+
+  const keyword =
+    searchPatient.value
+      .trim()
+      .toUpperCase();
+
+
+  const filtered =
+    schedules.filter(item => {
+
+      const sessionMatch =
+        sessionValue === "Semua" ||
+        item.session === sessionValue;
+
+      const statusMatch =
+        statusValue === "Semua" ||
+        item.status === statusValue;
+
+      const machineMatch =
+        machineValue === "Semua" ||
+        item.machine === machineValue;
+
+      const patientMatch =
+        item.patient.includes(keyword);
+
+      return (
+        sessionMatch &&
+        statusMatch &&
+        machineMatch &&
+        patientMatch
+      );
+
+    });
+
+
+  document.getElementById(
+    "visibleCount"
+  ).textContent =
+    filtered.length;
+
+
+  if (filtered.length === 0) {
+
+    scheduleBody.innerHTML = `
+
+      <tr>
+
+        <td
+          colspan="8"
+          class="empty-row"
+        >
+
+          Tidak ada data yang
+          sesuai dengan filter.
+
+        </td>
+
+      </tr>
+
+    `;
+
+    return;
+  }
+
+
+  scheduleBody.innerHTML =
+
+    filtered.map((item,index) => `
+
+      <tr>
+
+        <td>
+          ${index + 1}
+        </td>
+
+        <td>
+          <strong
+            style="color:#258f83"
+          >
+            ${item.patient}
+          </strong>
+        </td>
+
+        <td>
+          ${item.session}
+        </td>
+
+        <td>
+          <strong
+            style="color:#4d706b"
+          >
+            ${item.machine}
+          </strong>
+        </td>
+
+        <td>
+          ${item.start}
+        </td>
+
+        <td>
+          ${item.end}
+        </td>
+
+        <td>
+
+          <span
+            class="badge
+            ${badgeClass(item.status)}"
+          >
+
+            ${item.status}
+
+          </span>
+
+        </td>
+
+        <td>
+          ${item.note}
+        </td>
+
+      </tr>
+
+    `).join("");
+
+}
+
+
+/* =====================================================
+   SUMMARY
+===================================================== */
+
+function renderSummary() {
+
+  const count =
+    status =>
+
+      schedules.filter(
+        item =>
+          item.status === status
+      ).length;
+
+
+  document.getElementById(
+    "countTotal"
+  ).textContent =
+    schedules.length;
+
+
+  document.getElementById(
+    "countSelesai"
+  ).textContent =
+    count("Selesai");
+
+
+  document.getElementById(
+    "countBerlangsung"
+  ).textContent =
+    count("Berlangsung");
+
+
+  document.getElementById(
+    "countMenunggu"
+  ).textContent =
+    count("Menunggu");
+
+
+  document.getElementById(
+    "countTerlambat"
+  ).textContent =
+    count("Terlambat");
+
+
+  document.getElementById(
+    "countBatal"
+  ).textContent =
+    count("Batal");
+
+}
+
+
+/* =====================================================
+   MESIN
+===================================================== */
+
+function renderMachines() {
+
+  machineGrid.innerHTML =
+
+    machines.map(machine => {
+
+      const className =
+
+        machine.status === "Maintenance"
+
+        ? "maintenance"
+
+        : "available";
+
+
+      return `
+
+        <div
+          class="machine-card
+          ${className}"
+        >
+
+          <strong>
+            ${machine.id}
+          </strong>
+
+          <div>
+            ${machine.status}
+          </div>
+
+          <small>
+            ${machine.catatan}
+          </small>
+
+        </div>
+
+      `;
+
+    }).join("");
+
+}
+
+
+/* =====================================================
+   DETEKSI KONFLIK
+===================================================== */
+
+function findConflicts() {
+
+  const conflicts = [];
+
+
+  for (
+    let i = 0;
+    i < schedules.length;
+    i++
+  ) {
+
+    for (
+      let j = i + 1;
+      j < schedules.length;
+      j++
+    ) {
+
+      const a =
+        schedules[i];
+
+      const b =
+        schedules[j];
+
+
+      const sameMachine =
+        a.machine === b.machine;
+
+      const sameSession =
+        a.session === b.session;
+
+      const sameTime =
+        a.start === b.start &&
+        a.end === b.end;
+
+      const bothActive =
+        a.status !== "Batal" &&
+        b.status !== "Batal";
+
+
+      if (
+        sameMachine &&
+        sameSession &&
+        sameTime &&
+        bothActive
+      ) {
+
+        conflicts.push(
+
+          `${a.machine}: ${a.patient}
+          dan ${b.patient}
+          pada sesi ${a.session}`
+
+        );
+
+      }
+
+    }
+
+  }
+
+
+  return conflicts;
+
+}
+
+
+/* =====================================================
+   WARNING
+===================================================== */
+
+function renderWarnings() {
+
+  const warnings = [];
+
+
+  /* MAINTENANCE */
+
+  const maintenance =
+    machines.filter(
+      m =>
+        m.status === "Maintenance"
+    );
+
+
+  if (
+    maintenance.length > 0
+  ) {
+
+    warnings.push({
+
+      type: "danger",
+
+      title: "Mesin Maintenance",
+
+      text:
+        `${maintenance
+          .map(m => m.id)
+          .join(", ")}
+          tidak dapat digunakan.`
+
+    });
+
+  }
+
+
+  /* KONFLIK */
+
+  const conflicts =
+    findConflicts();
+
+
+  if (
+    conflicts.length > 0
+  ) {
+
+    warnings.push({
+
+      type: "danger",
+
+      title: "Jadwal Bentrok",
+
+      text:
+        conflicts.join(" • ")
+
+    });
+
+  }
+
+
+  /* KAPASITAS */
+
+  ["Pagi","Siang"]
+    .forEach(session => {
+
+      const totalSession =
+
+        schedules.filter(
+          item =>
+            item.session === session &&
+            item.status !== "Batal"
+        ).length;
+
+
+      if (
+        totalSession >=
+        SESSION_CAPACITY
+      ) {
+
+        warnings.push({
+
+          type: "warning",
+
+          title:
+            `Kapasitas Sesi ${session}`,
+
+          text:
+            `${totalSession}/${SESSION_CAPACITY}
+            slot terisi.`
+
+        });
+
+      }
+
+    });
+
+
+  /* TERLAMBAT */
+
+  const late =
+
+    schedules.filter(
+      item =>
+        item.status === "Terlambat"
+    );
+
+
+  if (
+    late.length > 0
+  ) {
+
+    warnings.push({
+
+      type: "warning",
+
+      title: "Pasien Terlambat",
+
+      text:
+        `${late.length}
+        pasien terlambat:
+        ${late
+          .map(x => x.patient)
+          .join(", ")}`
+
+    });
+
+  }
+
+
+  if (
+    warnings.length === 0
+  ) {
+
+    warnings.push({
+
+      type: "success",
+
+      title:
+        "Tidak Ada Peringatan",
+
+      text:
+        "Jadwal dalam kondisi aman."
+
+    });
+
+  }
+
+
+  warningArea.innerHTML =
+
+    warnings.map(item => `
+
+      <div
+        class="warning-card
+        ${item.type}"
+      >
+
+        <strong>
+          ${item.title}
+        </strong>
+
+        <span>
+          ${item.text}
+        </span>
+
+      </div>
+
+    `).join("");
+
+}
+
+
+/* =====================================================
+   INDIKATOR SESI
+===================================================== */
+
+function renderSessionIndicators() {
+
+  ["Pagi","Siang"]
+    .forEach(session => {
+
+      const total =
+
+        schedules.filter(
+          item =>
+            item.session === session &&
+            item.status !== "Batal"
+        ).length;
+
+
+      const percentage =
+
+        Math.min(
+          (
+            total /
+            SESSION_CAPACITY
+          ) * 100,
+          100
+        );
+
+
+      const key =
+        session.toLowerCase();
+
+
+      document.getElementById(
+        `${key}Text`
+      ).textContent =
+
+        `${total} pasien / kapasitas
+        ${SESSION_CAPACITY}`;
+
+
+      document.getElementById(
+        `${key}Bar`
+      ).style.width =
+
+        `${percentage}%`;
+
+    });
+
+}
+
+
+/* =====================================================
+   FILTER EVENT
+===================================================== */
+
+[
+  filterSession,
+  filterStatus,
+  filterMachine
+].forEach(element => {
+
+  element.addEventListener(
+    "change",
+    renderSchedule
+  );
+
+});
+
+
+searchPatient.addEventListener(
+  "input",
+  renderSchedule
+);
+
+
+/* =====================================================
+   RESET
+===================================================== */
+
+resetBtn.addEventListener(
+  "click",
+  () => {
+
+    filterSession.value =
+      "Semua";
+
+    filterStatus.value =
+      "Semua";
+
+    filterMachine.value =
+      "Semua";
+
+    searchPatient.value =
+      "";
+
+    renderSchedule();
+
+  }
+);
+
+
+/* =====================================================
+   INITIAL LOAD
+===================================================== */
+
+renderSummary();
+
+renderSchedule();
+
+renderMachines();
+
+renderWarnings();
+
+renderSessionIndicators();
+
+</script>
+
+</body>
+</html>
